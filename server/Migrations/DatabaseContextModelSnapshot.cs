@@ -159,6 +159,30 @@ namespace server.Migrations
                     b.ToTable("Recipes");
                 });
 
+            modelBuilder.Entity("server.Pantree.Models.RecipeModels.UserCollectionRecipe", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("AddedToTimestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("RecipeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("UserCollectionId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RecipeId");
+
+                    b.HasIndex("UserCollectionId");
+
+                    b.ToTable("UserCollectionRecipes");
+                });
+
             modelBuilder.Entity("server.Pantree.Models.UserModels.ExternalIssuers", b =>
                 {
                     b.Property<Guid>("Id")
@@ -232,6 +256,36 @@ namespace server.Migrations
                     b.ToTable("UserPreferences");
                 });
 
+            modelBuilder.Entity("server.Pantree.Models.UserModels.UserRecipeCollection", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreateAtTimestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ImageUrl")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("IsPrivate")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("UpdatedAtTimestamp")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("UserRecipeCollections");
+                });
+
             modelBuilder.Entity("server.Pantree.Models.RecipeModels.Ingredient", b =>
                 {
                     b.HasOne("server.Pantree.Models.DataModels.LookupItem", "IngredientType")
@@ -268,6 +322,25 @@ namespace server.Migrations
                         .IsRequired();
 
                     b.Navigation("User");
+                });
+
+            modelBuilder.Entity("server.Pantree.Models.RecipeModels.UserCollectionRecipe", b =>
+                {
+                    b.HasOne("server.Pantree.Models.RecipeModels.Recipe", "Recipe")
+                        .WithMany()
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("server.Pantree.Models.UserModels.UserRecipeCollection", "UserCollection")
+                        .WithMany()
+                        .HasForeignKey("UserCollectionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Recipe");
+
+                    b.Navigation("UserCollection");
                 });
 
             modelBuilder.Entity("server.Pantree.Models.UserModels.ExternalIssuers", b =>

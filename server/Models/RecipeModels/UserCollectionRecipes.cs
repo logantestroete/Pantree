@@ -2,7 +2,7 @@ using server.Pantree.Models.UserModels;
 
 namespace server.Pantree.Models.RecipeModels;
 
-public class UserCollectionRecipes
+public class UserCollectionRecipe
 {
     public Guid Id { get; set; }
     public Guid UserCollectionId { get; set; }

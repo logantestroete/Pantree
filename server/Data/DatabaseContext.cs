@@ -17,9 +17,11 @@ namespace Pantree.Data
         public DbSet<User> Users => Set<User>();
         public DbSet<ExternalIssuers> ExternalIssuers => Set<ExternalIssuers>();
         public DbSet<UserPreferences> UserPreferences => Set<UserPreferences>();
+        public DbSet<UserRecipeCollection> UserRecipeCollections => Set<UserRecipeCollection>();
 
         public DbSet<Recipe> Recipes => Set<Recipe>();
         public DbSet<Ingredient> Ingredients => Set<Ingredient>();
+        public DbSet<UserCollectionRecipe> UserCollectionRecipes => Set<UserCollectionRecipe>();
         
         public DbSet<LookupItem> LookupMap => Set<LookupItem>();
         
