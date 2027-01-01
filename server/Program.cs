@@ -1,9 +1,17 @@
 using Microsoft.EntityFrameworkCore;
 using Pantree.Data;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Automatically converts strings to enums
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.Converters.Add(
+            new JsonStringEnumConverter(allowIntegerValues: false));
+    });
 // Set up database
 builder.Services.AddDbContext<DatabaseContext>(options =>
 {
